@@ -9,10 +9,10 @@ function speak(language) {
   root.lang = language;
   for (const button of document.querySelectorAll("[data-language]"))
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
-  // Each language has its own film. Nothing is loaded before somebody presses play.
+  // Each language has its own film, on the first page only. Nothing is loaded before somebody presses play.
   const film = document.getElementById("trailer");
   const address = `trailer-${language}.mp4${films}`;
-  if (film.getAttribute("src") !== address) film.src = address;
+  if (film && film.getAttribute("src") !== address) film.src = address;
   show();
 }
 
@@ -29,7 +29,7 @@ for (const button of document.querySelectorAll("[data-language]"))
 function ownSystem() {
   const agent = navigator.userAgent;
   if (/Android/.test(agent)) return "android";
-  if (/iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "";
+  if (/iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "ios";
   if (/Windows/.test(agent)) return "windows";
   if (/Macintosh/.test(agent)) return "macos";
   return /Linux/.test(agent) ? "linux" : "";
@@ -37,8 +37,14 @@ function ownSystem() {
 
 // Without the list every link still leads to the page with all releases.
 function show() {
-  if (!release) return;
   const german = root.lang === "de";
+  const button = document.getElementById("mine");
+  for (const item of document.querySelectorAll("[data-app]"))
+    item.classList.toggle("own", item.dataset.app === ownSystem());
+  // Apple hands out this one, so it is not in the list. The button leads to the explanation.
+  if (button && ownSystem() === "ios")
+    button.textContent = german ? "Für iPhone und iPad" : "For iPhone and iPad";
+  if (!release) return;
   const size = (bytes) => `${Math.round(bytes / 1e6)} MB`;
   const version = document.getElementById("version");
   if (version) version.textContent = `Version ${release.version}`;
@@ -47,15 +53,13 @@ function show() {
     if (!app || !app.url.startsWith("https://")) continue;
     item.querySelector("a").href = app.url;
     item.querySelector("small").textContent = size(app.bytes);
-    item.classList.toggle("own", item.dataset.app === ownSystem());
   }
   const rest = release.packs.pc.reduce((sum, pack) => sum + pack.bytes, 0);
   for (const place of document.querySelectorAll(".rest"))
     place.textContent = ` (${size(rest)})`;
   const own = release.apps[ownSystem()];
-  if (own && own.url.startsWith("https://")) {
+  if (button && own && own.url.startsWith("https://")) {
     const names = { windows: "Windows", android: "Android", macos: "macOS", linux: "Linux" };
-    const button = document.getElementById("mine");
     button.href = own.url;
     button.textContent = german ? `Für ${names[ownSystem()]} laden` : `Download for ${names[ownSystem()]}`;
   }

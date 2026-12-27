@@ -60,7 +60,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .lead { margin: -1.2rem 0 2.2rem; max-width: 42em; }
 
 .version { margin: -1.6rem 0 1.8rem; color: var(--soft); min-height: 1.6em; }
-.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.apps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; }
 .apps a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .8rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 10px;
   background: var(--cloth); text-decoration: none; }
 .apps strong { font: 700 1.5rem Almendra, serif; }
@@ -114,3 +114,14 @@ footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; width: min(100% - 2.5r
 .steps button { flex: none; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer; }
 .steps button:hover, .steps .done { background: var(--gold); color: var(--night); }
 #incomplete { margin-top: 1.2rem; color: #ffb3a1; }
+
+/* Privacy policy and imprint. */
+.legal h1 { font-size: clamp(1.9rem, 6.5vw, 3.2rem); hyphens: manual; }
+.legal .logo { width: 11rem; }
+.legal h2 { font-size: 1.6rem; margin: 2.4rem 0 .6rem; }
+.legal p + p, .legal ul + p { margin-top: .9rem; }
+.legal ul { margin: .9rem 0; padding-left: 1.3rem; list-style: disc; }
+.legal li + li { margin-top: .6rem; }
+.legal address { font-style: normal; }
+.legal .updated { color: var(--soft); }
+.legal main { overflow-wrap: break-word; }
