@@ -2,6 +2,8 @@
 // Language: the last choice, then the browser's.
 const root = document.documentElement;
 let release = null;
+// tools/release.py puts a mark of the films here, so that no browser shows an old one it has kept.
+const films = "?b75a5344";
 
 function speak(language) {
   root.lang = language;
@@ -9,7 +11,8 @@ function speak(language) {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
   // Each language has its own film. Nothing is loaded before somebody presses play.
   const film = document.getElementById("trailer");
-  if (film.getAttribute("src") !== `trailer-${language}.mp4`) film.src = `trailer-${language}.mp4`;
+  const address = `trailer-${language}.mp4${films}`;
+  if (film.getAttribute("src") !== address) film.src = address;
   show();
 }
 
