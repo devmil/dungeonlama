@@ -1,0 +1,114 @@
+/* The page wears the colours of the game's menus. */
+@font-face { font-family: Almendra; src: url(Almendra-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(AlegreyaSans-Medium.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(AlegreyaSans-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root { --night: #150d1a; --cloth: #2a1a2e; --line: #c9964a; --linen: #f3e6d3; --soft: #c9b9a8; --gold: #d9932f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--night); }
+body { margin: 0; color: var(--linen); font: 400 1.2rem/1.55 Alegreya, sans-serif; }
+html[lang=en] [lang=de], html[lang=de] [lang=en] { display: none; }
+h1, h2, h3 { font-family: Almendra, serif; font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin-bottom: 2.2rem; }
+h3 { font-size: 1.55rem; }
+p { margin: 0; text-wrap: pretty; }
+em { font-style: normal; color: #fff; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #ffe9bf; outline-offset: 4px; }
+
+.hero { position: relative; min-height: min(100svh, 62rem); display: flex; align-items: flex-end; overflow: hidden; }
+.scene, .scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene img { object-fit: cover; object-position: 62% 40%; }
+.scene::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--night) 1%, transparent 20%),
+    radial-gradient(ellipse 78% 95% at 14% 88%, rgb(21 13 26 / .92) 25%, transparent 92%); }
+.pale { filter: grayscale(1) brightness(.86); }
+/* Colour comes back from where the llamas stand, as it does in the game. */
+@property --reach { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
+.bright { -webkit-mask: radial-gradient(circle at 66% 84%, #000 calc(var(--reach) - 14%), transparent var(--reach));
+  mask: radial-gradient(circle at 66% 84%, #000 calc(var(--reach) - 14%), transparent var(--reach));
+  animation: return 4.2s .5s cubic-bezier(.3, 0, .2, 1) backwards; }
+@keyframes return { from { --reach: 0%; } }
+
+.opening { position: relative; width: min(100% - 2.5rem, 72rem); margin: 9rem auto 4.5rem; }
+.logo { display: block; width: clamp(13rem, 27vw, 21rem); height: auto; margin-bottom: 1.6rem; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); max-width: 15em; }
+.opening p { margin: 1rem 0 2rem; font-size: 1.35rem; max-width: 34em; }
+.main { display: inline-block; padding: .75rem 2.1rem .85rem; border: 1px solid #ffd48a; border-radius: 10px;
+  background: var(--gold); color: var(--night); font: 700 1.5rem Almendra, serif; text-decoration: none; }
+.main:hover { background: #f2ae45; }
+.languages { position: absolute; z-index: 1; top: 1.1rem; right: 1.25rem; display: flex; gap: .3rem; }
+.languages button { padding: .45rem .8rem; border: 0; border-radius: 8px; background: rgb(21 13 26 / .62); color: var(--linen); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.languages [aria-pressed=true] { background: var(--linen); color: var(--night); }
+
+section { width: min(100% - 2.5rem, 72rem); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) 0 0; }
+.film { padding-top: 1.5rem; }
+video { display: block; width: 100%; height: auto; border: 1px solid rgb(201 150 74 / .55); border-radius: 12px; background: #000; }
+
+ul, ol { list-style: none; margin: 0; padding: 0; }
+/* Bramble needs room for shield and mallet. */
+.herd { display: grid; grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; }
+.herd img { display: block; width: 100%; height: clamp(14rem, 24vw, 20rem); object-fit: contain; object-position: 50% 100%; transition: transform .35s; }
+.herd li:hover img { transform: translateY(-8px); }
+.herd h3 { color: var(--own); margin: .9rem 0 .3rem; }
+.herd p, .ways li p { color: var(--soft); line-height: 1.42; }
+
+.ways ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+.ways li img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ways h3 { margin: 1rem 0 .3rem; }
+.more { margin-top: 2.2rem; max-width: 42em; }
+
+.version { margin: -1.6rem 0 1.8rem; color: var(--soft); min-height: 1.6em; }
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.apps a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .8rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--cloth); text-decoration: none; }
+.apps strong { font: 700 1.5rem Almendra, serif; }
+.apps small { font-size: 1.05rem; color: var(--soft); }
+.apps a:hover, .apps .own a { background: var(--gold); color: var(--night); }
+.apps a:hover small, .apps .own small { color: inherit; }
+.apps p { margin-top: .7rem; font-size: 1.08rem; line-height: 1.4; color: var(--soft); }
+
+dl { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 38rem); gap: 1.2rem 2rem; margin: 0; }
+dt { font: 700 1.4rem/1.3 Almendra, serif; }
+dd { margin: 0; }
+footer { display: flex; flex-wrap: wrap; gap: .5rem 2rem; width: min(100% - 2.5rem, 72rem); margin: clamp(4rem, 8vw, 6rem) auto 0; padding: 1.6rem 0 2.4rem;
+  border-top: 1px solid rgb(201 150 74 / .4); color: var(--soft); }
+
+@media (max-width: 60rem) {
+  .herd { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2.2rem 1.2rem; }
+  .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  .hero { min-height: 100svh; }
+  .scene::after { background: linear-gradient(to top, var(--night) 4%, rgb(21 13 26 / .82) 42%, transparent 72%); }
+  .opening { margin: 6rem auto 2.5rem; }
+  .ways ol, .apps, dl { grid-template-columns: minmax(0, 1fr); }
+  .herd { grid-template-columns: minmax(0, 1fr); }
+  .herd li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1.2rem; }
+  .herd img { grid-row: 1 / 3; height: 10rem; }
+  .herd h3 { align-self: end; }
+  dl { gap: .3rem; } dd { margin-bottom: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bright { animation: none; }
+  .herd img { transition: none; }
+}
+
+/* The page behind an invitation. */
+.join header { position: relative; width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding-top: 4.5rem; }
+.join .languages { right: 0; }
+.join section { width: min(100% - 2.5rem, 46rem); padding-top: 2.5rem; }
+.steps { counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; padding: 0 0 2.8rem 3.6rem; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; font: 700 2.4rem/1 Almendra, serif; color: var(--gold); }
+.steps h2 { font-size: 1.8rem; margin-bottom: .5rem; }
+.steps .main { margin-top: 1.2rem; }
+.steps dl { grid-template-columns: minmax(0, 1fr); gap: .3rem; margin-top: 1.4rem; }
+.steps dl[hidden] { display: none; }
+.steps dt { font: 400 1.05rem/1.3 Alegreya, sans-serif; color: var(--soft); }
+.steps dd { display: flex; gap: .6rem; align-items: center; justify-content: space-between; margin-bottom: .8rem; padding: .7rem .7rem .7rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--cloth); }
+.steps output { overflow-wrap: anywhere; font-weight: 700; user-select: all; }
+.steps button { flex: none; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer; }
+.steps button:hover, .steps .done { background: var(--gold); color: var(--night); }
+#incomplete { margin-top: 1.2rem; color: #ffb3a1; }

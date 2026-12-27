@@ -1,0 +1,61 @@
+"use strict";
+// Language: the last choice, then the browser's.
+const root = document.documentElement;
+let release = null;
+
+function speak(language) {
+  root.lang = language;
+  for (const button of document.querySelectorAll("[data-language]"))
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  show();
+}
+
+function stored() {
+  try { return localStorage.getItem("preferred-language"); } catch { return null; }
+}
+
+for (const button of document.querySelectorAll("[data-language]"))
+  button.addEventListener("click", () => {
+    try { localStorage.setItem("preferred-language", button.dataset.language); } catch { /* only for this visit */ }
+    speak(button.dataset.language);
+  });
+
+function ownSystem() {
+  const agent = navigator.userAgent;
+  if (/Android/.test(agent)) return "android";
+  if (/iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "";
+  if (/Windows/.test(agent)) return "windows";
+  if (/Macintosh/.test(agent)) return "macos";
+  return /Linux/.test(agent) ? "linux" : "";
+}
+
+// Without the list every link still leads to the page with all releases.
+function show() {
+  if (!release) return;
+  const german = root.lang === "de";
+  const size = (bytes) => `${Math.round(bytes / 1e6)} MB`;
+  const version = document.getElementById("version");
+  if (version) version.textContent = `Version ${release.version}`;
+  for (const item of document.querySelectorAll("[data-app]")) {
+    const app = release.apps[item.dataset.app];
+    if (!app || !app.url.startsWith("https://")) continue;
+    item.querySelector("a").href = app.url;
+    item.querySelector("small").textContent = size(app.bytes);
+    item.classList.toggle("own", item.dataset.app === ownSystem());
+  }
+  const rest = release.packs.pc.reduce((sum, pack) => sum + pack.bytes, 0);
+  for (const place of document.querySelectorAll(".rest"))
+    place.textContent = ` (${size(rest)})`;
+  const own = release.apps[ownSystem()];
+  if (own && own.url.startsWith("https://")) {
+    const names = { windows: "Windows", android: "Android", macos: "macOS", linux: "Linux" };
+    const button = document.getElementById("mine");
+    button.href = own.url;
+    button.textContent = german ? `Für ${names[ownSystem()]} laden` : `Download for ${names[ownSystem()]}`;
+  }
+}
+
+speak(["en", "de"].includes(stored()) ? stored() : (navigator.language || "en").startsWith("de") ? "de" : "en");
+fetch("releases.json").then((answer) => answer.ok ? answer.json() : Promise.reject(new Error(answer.statusText)))
+  .then((list) => { release = JSON.parse(list.content); show(); })
+  .catch(() => { /* the links in the page remain */ });

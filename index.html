@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Lama</title>
+<meta name="description" content="A cooperative dungeon adventure with llamas for one to four players.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Dungeon Lama">
+<meta property="og:description" content="The world is losing its colour. Six llamas go down to bring it back.">
+<meta property="og:image" content="https://devmil.de/dungeonlama/social.jpg">
+<meta name="theme-color" content="#150d1a">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="Almendra-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <img class="pale" src="fraying.webp" srcset="fraying-900.webp 900w, fraying.webp 1600w" sizes="max(100vw, 178vh)" alt="">
+    <img class="bright" src="fraying.webp" srcset="fraying-900.webp 900w, fraying.webp 1600w" sizes="max(100vw, 178vh)" alt="">
+  </div>
+  <nav class="languages" aria-label="Language / Sprache">
+    <button type="button" data-language="en">English</button>
+    <button type="button" data-language="de">Deutsch</button>
+  </nav>
+  <div class="opening">
+    <img class="logo" src="logo.webp" width="900" height="731" alt="Dungeon Lama">
+    <h1><span lang="en">The world is losing its colour. Go and get it back.</span><span lang="de">Die Welt verliert ihre Farbe. Holt sie zurück.</span></h1>
+    <p><span lang="en">A dungeon adventure with llamas for one to four players, on one sofa or far apart.</span><span lang="de">Ein Dungeon-Abenteuer mit Lamas für eine bis vier Personen, auf einem Sofa oder weit voneinander entfernt.</span></p>
+    <a class="main" id="mine" href="#download"><span lang="en">Download</span><span lang="de">Herunterladen</span></a>
+  </div>
+</header>
+
+<main>
+<section class="film">
+  <video controls preload="none" poster="poster.webp" width="1280" height="720">
+    <source src="trailer.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section id="heroes">
+  <h2><span lang="en">Choose your llama</span><span lang="de">Such dir dein Lama aus</span></h2>
+  <ul class="herd">
+    <li style="--own:#f5cf4f"><img src="bramble.webp" loading="lazy" alt=""><h3>Bramble</h3>
+      <p><span lang="en">Takes the hits for everybody and brings down the mallet.</span><span lang="de">Hält für alle den Kopf hin und lässt den Hammer krachen.</span></p></li>
+    <li style="--own:#3fd6cc"><img src="pip.webp" loading="lazy" alt=""><h3>Pip</h3>
+      <p><span lang="en">In, hit, and away. Nobody is faster.</span><span lang="de">Rein, zuschlagen und weg. Niemand ist schneller.</span></p></li>
+    <li style="--own:#ff6f9c"><img src="saffron.webp" loading="lazy" alt=""><h3>Saffron</h3>
+      <p><span lang="en">Splashes colour on everything. Two colours explode.</span><span lang="de">Kleckst alles voll. Zwei Farben explodieren.</span></p></li>
+    <li style="--own:#a98bff"><img src="juno.webp" loading="lazy" alt=""><h3>Juno</h3>
+      <p><span lang="en">Drums enemies dizzy and sings friends healthy.</span><span lang="de">Trommelt Gegner schwindlig und singt Freunde gesund.</span></p></li>
+    <li style="--own:#8fdc5a"><img src="tumble.webp" loading="lazy" alt=""><h3>Tumble</h3>
+      <p><span lang="en">Builds nets and small helpers that fight along.</span><span lang="de">Baut Netze und kleine Helfer, die mitkämpfen.</span></p></li>
+    <li style="--own:#ff9a4d"><img src="indigo.webp" loading="lazy" alt=""><h3>Indigo</h3>
+      <p><span lang="en">Keeps away from trouble and lets the stars fall on it.</span><span lang="de">Hält Abstand und lässt Sterne auf den Ärger fallen.</span></p></li>
+  </ul>
+</section>
+
+<section class="ways">
+  <h2><span lang="en">Down into the mountain</span><span lang="de">Hinunter in den Berg</span></h2>
+  <ol>
+    <li><img src="dyeworks.webp" width="960" height="540" loading="lazy" alt=""><h3><span lang="en">The Dyeworks</span><span lang="de">Die Färberei</span></h3>
+      <p><span lang="en">Bubbling vats, and a Foreman who was always like that.</span><span lang="de">Blubbernde Bottiche und ein Vorarbeiter, der schon immer so war.</span></p></li>
+    <li><img src="stores.webp" width="960" height="540" loading="lazy" alt=""><h3><span lang="en">The Wool Stores</span><span lang="de">Die Wolllager</span></h3>
+      <p><span lang="en">Endless soft shelves in the dark, and something is eating them.</span><span lang="de">Endlose weiche Regale im Dunkeln, und irgendetwas frisst sie auf.</span></p></li>
+    <li><img src="halls.webp" width="960" height="540" loading="lazy" alt=""><h3><span lang="en">The Spinning Halls</span><span lang="de">Die Spinnhallen</span></h3>
+      <p><span lang="en">Wheels that never stop. Somebody keeps them turning.</span><span lang="de">Räder, die nie stillstehen. Jemand hält sie in Gang.</span></p></li>
+    <li><img src="loom.webp" width="960" height="540" loading="lazy" alt=""><h3><span lang="en">The Loom</span><span lang="de">Der Webstuhl</span></h3>
+      <p><span lang="en">Here the world is woven. It has become much too neat.</span><span lang="de">Hier wird die Welt gewebt. Sie ist viel zu ordentlich geworden.</span></p></li>
+  </ol>
+  <p class="more"><span lang="en">Follow the story chapter by chapter, or pick any dungeon and just play. Learn skills, find silly hats, and help each other up.</span><span lang="de">Folgt der Geschichte Kapitel für Kapitel oder sucht euch einen Dungeon aus und spielt einfach los. Lernt Fähigkeiten, findet alberne Hüte und helft euch gegenseitig auf.</span></p>
+</section>
+
+<section id="download">
+  <h2><span lang="en">Download</span><span lang="de">Herunterladen</span></h2>
+  <p class="version" id="version"></p>
+  <ul class="apps">
+    <li data-app="windows"><a href="https://github.com/devmil/dungeonlama/releases"><strong>Windows</strong><small></small></a>
+      <p><span lang="en">Unpack and start. If Windows warns you, choose <em>More info</em>, then <em>Run anyway</em>.</span><span lang="de">Entpacken und starten. Wenn Windows warnt: <em>Weitere Informationen</em>, dann <em>Trotzdem ausführen</em>.</span></p></li>
+    <li data-app="android"><a href="https://github.com/devmil/dungeonlama/releases"><strong>Android</strong><small></small></a>
+      <p><span lang="en">Open the file on your phone and allow the installation.</span><span lang="de">Die Datei auf dem Handy öffnen und die Installation erlauben.</span></p></li>
+    <li data-app="macos"><a href="https://github.com/devmil/dungeonlama/releases"><strong>macOS</strong><small></small></a>
+      <p><span lang="en">Unpack. The first time, allow it under <em>System Settings › Privacy &amp; Security</em>.</span><span lang="de">Entpacken. Beim ersten Mal unter <em>Systemeinstellungen › Datenschutz &amp; Sicherheit</em> erlauben.</span></p></li>
+    <li data-app="linux"><a href="https://github.com/devmil/dungeonlama/releases"><strong>Linux</strong><small></small></a>
+      <p><span lang="en">Unpack and start.</span><span lang="de">Entpacken und starten.</span></p></li>
+  </ul>
+  <p class="more"><span lang="en">The first start fetches the rest of the game<span class="rest"></span>. After that it keeps itself up to date.</span><span lang="de">Beim ersten Start lädt es den Rest des Spiels<span class="rest"></span>. Danach hält es sich selbst aktuell.</span></p>
+</section>
+
+<section class="together">
+  <h2><span lang="en">Play together</span><span lang="de">Zusammen spielen</span></h2>
+  <dl>
+    <dt><span lang="en">On one screen</span><span lang="de">An einem Bildschirm</span></dt>
+    <dd><span lang="en">Start the game and connect controllers. One of you can take the keyboard.</span><span lang="de">Startet das Spiel und schließt Controller an. Jemand kann die Tastatur nehmen.</span></dd>
+    <dt><span lang="en">From far away</span><span lang="de">Aus der Ferne</span></dt>
+    <dd><span lang="en">Choose <em>Play together</em> and enter the address and code of whoever invited you.</span><span lang="de">Wählt <em>Zusammen spielen</em> und gebt Adresse und Code ein, die ihr mit der Einladung bekommen habt.</span></dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <a href="https://github.com/devmil/dungeonlama/releases"><span lang="en">All releases and licences</span><span lang="de">Alle Versionen und Lizenzen</span></a>
+  <span lang="en">No cookies, no tracking.</span><span lang="de">Keine Cookies, kein Tracking.</span>
+</footer>
+</body>
+</html>

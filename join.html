@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Lama</title>
+<meta name="description" content="A cooperative dungeon adventure with llamas for one to four players.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Dungeon Lama">
+<meta property="og:description" content="The world is losing its colour. Six llamas go down to bring it back.">
+<meta property="og:image" content="https://devmil.de/dungeonlama/social.jpg">
+<meta name="theme-color" content="#150d1a">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="Almendra-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="join.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body class="join">
+<header>
+  <nav class="languages" aria-label="Language / Sprache">
+    <button type="button" data-language="en">English</button>
+    <button type="button" data-language="de">Deutsch</button>
+  </nav>
+  <a href="./"><img class="logo" src="logo.webp" width="900" height="731" alt="Dungeon Lama"></a>
+  <h1><span lang="en">You are invited!</span><span lang="de">Du bist eingeladen!</span></h1>
+</header>
+<main>
+<section>
+  <ol class="steps">
+    <li><h2><span lang="en">Get the game</span><span lang="de">Hol dir das Spiel</span></h2>
+      <p><span lang="en">Skip this if you already have it.</span><span lang="de">Wenn du es schon hast, geht es gleich weiter.</span></p>
+      <a class="main" id="mine" href="./#download"><span lang="en">Download</span><span lang="de">Herunterladen</span></a></li>
+    <li><h2><span lang="en">Choose <em>Play together</em></span><span lang="de">Wähle <em>Zusammen spielen</em></span></h2>
+      <p><span lang="en">On a phone or tablet, tap <em>Scan QR code</em> and hold it at the same code again. On a computer, enter these two:</span><span lang="de">Auf Handy oder Tablet tippst du auf <em>QR-Code scannen</em> und hältst es noch einmal vor denselben Code. Am Computer gibst du diese beiden ein:</span></p>
+      <dl id="invitation" hidden>
+        <dt><span lang="en">Server address</span><span lang="de">Serveradresse</span></dt><dd><output id="address"></output><button type="button" data-copy="address"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></dd>
+        <dt><span lang="en">Join code</span><span lang="de">Beitrittscode</span></dt><dd><output id="code"></output><button type="button" data-copy="code"><span lang="en">Copy</span><span lang="de">Kopieren</span></button></dd>
+      </dl>
+      <p id="incomplete"><span lang="en">This link is not complete. Ask for a new one or scan the code again.</span><span lang="de">Dieser Link ist nicht vollständig. Lass dir einen neuen geben oder scanne den Code noch einmal.</span></p></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <a href="https://github.com/devmil/dungeonlama/releases"><span lang="en">All releases and licences</span><span lang="de">Alle Versionen und Lizenzen</span></a>
+  <span lang="en">No cookies, no tracking.</span><span lang="de">Keine Cookies, kein Tracking.</span>
+</footer>
+</body>
+</html>
