@@ -1,0 +1,35 @@
+# Runs only in the public repository on GitHub; Forgejo reads .forgejo/workflows.
+# Shows website/public, which tools/release.py copies there under the same path.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['website/public/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.repository == 'devmil/dungeonlama' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./website/public
+      - id: deployment
+        uses: actions/deploy-pages@v4
