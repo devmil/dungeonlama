@@ -7,6 +7,9 @@ function speak(language) {
   root.lang = language;
   for (const button of document.querySelectorAll("[data-language]"))
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  // Each language has its own film. Nothing is loaded before somebody presses play.
+  const film = document.getElementById("trailer");
+  if (film.getAttribute("src") !== `trailer-${language}.mp4`) film.src = `trailer-${language}.mp4`;
   show();
 }
 
