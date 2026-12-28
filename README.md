@@ -4,14 +4,14 @@
 
 A cooperative dungeon adventure with llamas for one to four players, in English and German.
 
-**Version 0.14.1** (build 20)
+**Version 0.15.0** (build 21)
 
 | System | Download | Size | Installation |
 | --- | --- | --- | --- |
-| Windows | [DungeonLama-windows.zip](https://github.com/devmil/dungeonlama/releases/download/v0.11.0-15/DungeonLama-windows.zip) | 40 MB | Unpack and start. Windows warns about an unknown publisher: *More info*, *Run anyway*. |
-| Linux | [DungeonLama-linux.zip](https://github.com/devmil/dungeonlama/releases/download/v0.11.0-15/DungeonLama-linux.zip) | 33 MB | Unpack and start. |
-| macOS | [DungeonLama-macos.zip](https://github.com/devmil/dungeonlama/releases/download/v0.11.0-15/DungeonLama-macos.zip) | 64 MB | Unpack. The first start needs *System Settings › Privacy & Security › Open Anyway*. |
-| Android | [DungeonLama.apk](https://github.com/devmil/dungeonlama/releases/download/v0.11.0-15/DungeonLama.apk) | 34 MB | Open on the phone and allow the installation. |
+| Windows | [DungeonLama-windows.zip](https://github.com/devmil/dungeonlama/releases/download/v0.15.0-21/DungeonLama-windows.zip) | 40 MB | Unpack and start. Windows warns about an unknown publisher: *More info*, *Run anyway*. |
+| Linux | [DungeonLama-linux.zip](https://github.com/devmil/dungeonlama/releases/download/v0.15.0-21/DungeonLama-linux.zip) | 33 MB | Unpack and start. |
+| macOS | [DungeonLama-macos.zip](https://github.com/devmil/dungeonlama/releases/download/v0.15.0-21/DungeonLama-macos.zip) | 64 MB | Unpack. The first start needs *System Settings › Privacy & Security › Open Anyway*. |
+| Android | [DungeonLama.apk](https://github.com/devmil/dungeonlama/releases/download/v0.15.0-21/DungeonLama.apk) | 34 MB | Open on the phone and allow the installation. |
 
 On its first start the app downloads the game (434 MB). Later it fetches only what changed,
 and only if it carries the signature of the author.
