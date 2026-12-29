@@ -4,7 +4,7 @@
 
 A cooperative dungeon adventure with llamas for one to four players, in English and German.
 
-**Version 0.18.0** (build 24)
+**Version 0.18.1** (build 25)
 
 | System | Download | Size | Installation |
 | --- | --- | --- | --- |
