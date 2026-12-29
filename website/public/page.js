@@ -35,6 +35,11 @@ function ownSystem() {
   return /Linux/.test(agent) ? "linux" : "";
 }
 
+// For Windows people get an installer; the app itself is only for updates.
+function offer(system) {
+  return release.installers?.[system] ?? release.apps[system];
+}
+
 // Without the list every link still leads to the page with all releases.
 function show() {
   const german = root.lang === "de";
@@ -49,7 +54,7 @@ function show() {
   const version = document.getElementById("version");
   if (version) version.textContent = `Version ${release.version}`;
   for (const item of document.querySelectorAll("[data-app]")) {
-    const app = release.apps[item.dataset.app];
+    const app = offer(item.dataset.app);
     if (!app || !app.url.startsWith("https://")) continue;
     item.querySelector("a").href = app.url;
     item.querySelector("small").textContent = size(app.bytes);
@@ -57,7 +62,7 @@ function show() {
   const rest = release.packs.pc.reduce((sum, pack) => sum + pack.bytes, 0);
   for (const place of document.querySelectorAll(".rest"))
     place.textContent = ` (${size(rest)})`;
-  const own = release.apps[ownSystem()];
+  const own = offer(ownSystem());
   if (button && own && own.url.startsWith("https://")) {
     const names = { windows: "Windows", android: "Android", macos: "macOS", linux: "Linux" };
     button.href = own.url;
